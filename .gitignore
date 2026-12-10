@@ -1,0 +1,63 @@
+# Android e Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+
+# Editor
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Configurações locais e chaves
+.env
+.env.*
+!.env.example
+google-services.json
+*-firebase-adminsdk-*.json
+*.jks
+*.keystore
+key.properties
+keystore.properties
+.aws/
+
+# Ferramentas locais
+.agents/
+.agent/
+.codex/
+.claude/
+.cursor/
+.gemini/
+.aider*
+.continue/
+.windsurf/
+.clinerules/
+.roo/
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.cursorignore
+.windsurfrules
+.clinerules
+.roorules
+.mcp.json
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/agents/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
