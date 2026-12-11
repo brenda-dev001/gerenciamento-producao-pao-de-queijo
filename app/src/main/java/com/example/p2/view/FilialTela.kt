@@ -1,3 +1,4 @@
+
 package com.example.p2.view
 
 import androidx.compose.foundation.background
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,18 +21,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PeopleOutline
-import androidx.compose.material.icons.filled.PermIdentity
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.WorkOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,17 +37,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.Red
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import com.example.p2.controller.FilialController
 import com.example.p2.model.Filial
 import com.example.p2.ui.theme.Borda
 import com.example.p2.ui.theme.Cinza
 import com.example.p2.ui.theme.Fundo
 import com.example.p2.ui.theme.Primaria
+import com.example.p2.ui.theme.Purple40
+import com.example.p2.ui.theme.Purple80
 import com.example.p2.ui.theme.TextoPrimario
 
 @Composable
@@ -61,149 +56,221 @@ fun FilialTela(
     controller: FilialController,
     onVoltarClick: () -> Unit,
     onInserirClick: () -> Unit
-){
-
+) {
     var listaUnidades by remember { mutableStateOf<List<Filial>>(emptyList()) }
+    var filialUnidade by remember { mutableStateOf<Filial?>(null) }
+    var mostrarDialogo by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         listaUnidades = controller.listarFiliais()
     }
 
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .background(color = Fundo),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Fundo)
     ) {
-        Box(modifier = Modifier
-            .fillMaxWidth()
-            .padding(10.dp)
-        ) {
-            Button(onClick = {onVoltarClick()},
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = Color.Black
-                )) {
-                Icon(
-                    imageVector = Icons.Default.ArrowBack,
-                    contentDescription = ""
+        Column(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp)
+            ) {
+                Button(
+                    onClick = onVoltarClick,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = Color.Black
+                    ),
+                    contentPadding = PaddingValues(0.dp),
+                    modifier = Modifier.align(Alignment.CenterStart)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.ArrowBack,
+                        contentDescription = "Voltar"
+                    )
+                }
+                Text(
+                    text = "Unidades",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.align(Alignment.Center)
                 )
             }
-            Text(modifier = Modifier.align(alignment = Alignment.Center),
-                text = "Unidades", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            HorizontalDivider(
+                thickness = 1.dp,
+                color = Borda
+            )
 
-        }
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = Borda
-        )
-        Spacer(modifier = Modifier.size(10.dp))
-        LazyColumn(modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            items(listaUnidades){ unidade ->
-                Column(Modifier.fillMaxWidth(.9f)) {
-                    Button(onClick = {},
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Cinza,
-                            contentColor = TextoPrimario
-                        ),
-                        elevation = ButtonDefaults.buttonElevation(5.dp)
+            Spacer(modifier = Modifier.size(10.dp))
+
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(15.dp),
+                contentPadding = PaddingValues(bottom = 90.dp)
+            ) {
+                items(listaUnidades) { unidade ->
+                    Column(
+                        modifier = Modifier.fillMaxWidth(0.9f)
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(5.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                        Button(
+                            onClick = {
+                                filialUnidade = unidade
+                                mostrarDialogo = true
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Cinza,
+                                contentColor = TextoPrimario
+                            ),
+                            elevation = ButtonDefaults.buttonElevation(5.dp)
                         ) {
-                            Column(
-                                horizontalAlignment = Alignment.Start,
-                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(5.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = unidade.cidade,
-                                    fontSize = 20.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextoPrimario
+                                Column(
+                                    horizontalAlignment = Alignment.Start,
+                                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                                ) {
+                                    Text(
+                                        text = unidade.cidade,
+                                        fontSize = 20.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextoPrimario
+                                    )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.PeopleOutline,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(20.dp),
+                                            tint = TextoPrimario
+                                        )
+
+                                        Spacer(modifier = Modifier.width(10.dp))
+
+                                        Text(
+                                            text = "${unidade.quantFuncionarios} funcionários",
+                                            fontSize = 16.sp,
+                                            color = TextoPrimario
+                                        )
+                                    }
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.WorkOutline,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(20.dp),
+                                            tint = TextoPrimario
+                                        )
+
+                                        Spacer(modifier = Modifier.width(10.dp))
+
+                                        Text(
+                                            text = "${unidade.prodDiaria} kg/dia",
+                                            fontSize = 16.sp,
+                                            color = TextoPrimario
+                                        )
+                                    }
+                                }
+                                Icon(
+                                    imageVector = Icons.Default.ChevronRight,
+                                    contentDescription = "Ver detalhes",
+                                    modifier = Modifier.size(28.dp),
+                                    tint = TextoPrimario
                                 )
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.PeopleOutline,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(20.dp),
-                                        tint = TextoPrimario
-                                    )
-
-                                    Spacer(modifier = Modifier.width(10.dp))
-
-                                    Text(
-                                        text = "${unidade.quantFuncionarios} funcionários",
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Normal,
-                                        color = TextoPrimario
-                                    )
-                                }
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.WorkOutline,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(20.dp),
-                                        tint = TextoPrimario
-                                    )
-
-                                    Spacer(modifier = Modifier.width(10.dp))
-
-                                    Text(
-                                        text = "${unidade.prodDiaria} kg/dia",
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Normal,
-                                        color = TextoPrimario
-                                    )
-                                }
                             }
-                            Icon(
-                                imageVector = Icons.Default.ChevronRight,
-                                contentDescription = "Ver detalhes",
-                                modifier = Modifier.size(28.dp),
-                                tint = TextoPrimario
-                            )
                         }
                     }
                 }
             }
         }
-        Column(modifier = Modifier.fillMaxWidth(.9f)
-            .fillMaxHeight(.9f)
-            .align(alignment = Alignment.CenterHorizontally)
+        Button(
+            onClick = onInserirClick,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(20.dp)
+                .size(56.dp),
+            shape = CircleShape,
+            contentPadding = PaddingValues(0.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Primaria
+            )
         ) {
-
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = "Adicionar filial",
+                modifier = Modifier.size(28.dp)
+            )
         }
-        Column(Modifier.fillMaxWidth()
-            .padding(5.dp),
-            horizontalAlignment = Alignment.End
-        ) {
-            Button(onClick = {onInserirClick()},
-                modifier = Modifier.size(56.dp),
-                shape = CircleShape,
-                contentPadding = PaddingValues(0.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Primaria
-                )
+    }
+
+    if (mostrarDialogo) {
+        filialUnidade?.let { unidade ->
+            Dialog(
+                onDismissRequest = {
+                    mostrarDialogo = false
+                }
             ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Adicionar",
-                    modifier = Modifier.size(28.dp)
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Color.White,
+                            RoundedCornerShape(16.dp)
+                        )
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = "Filial ${unidade.cidade}",
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text("Funcionários: ${unidade.quantFuncionarios}")
+                    Text("Produção diária: ${unidade.prodDiaria} kg")
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        Button(
+                            onClick = {
+                                mostrarDialogo = false
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Purple80,
+                                contentColor = Purple40
+                            )
+                        ) {
+                            Text("Editar")
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Button(
+                            onClick = {
+                                mostrarDialogo = false
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Primaria,
+                                contentColor = Fundo
+                            )
+                        ) {
+                            Text("Excluir")
+                        }
+                    }
+                }
             }
         }
-
     }
 }
