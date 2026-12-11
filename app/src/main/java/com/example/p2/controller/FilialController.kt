@@ -3,14 +3,17 @@ package com.example.p2.controller
 import com.example.p2.model.Filial
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
+import java.util.UUID
 
 class FilialController(
     private val db: FirebaseFirestore
 ) {
     suspend fun inserirFilial(filial: Filial){
+        val id = UUID.randomUUID().toString()
+
         db.collection("filial")
-            .document(filial.id)
-            .set(filial)
+            .document(id)
+            .set(filial.copy(id = id))
             .await()
     }
 }
