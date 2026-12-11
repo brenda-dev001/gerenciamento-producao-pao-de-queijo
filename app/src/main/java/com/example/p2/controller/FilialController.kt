@@ -23,4 +23,25 @@ class FilialController(
             .await()
             .toObjects(Filial::class.java)
     }
+
+    suspend fun buscarFilialId(id: String): Filial?{
+        return db.collection("filial")
+            .document(id)
+            .get()
+            .await()
+            .toObject(Filial::class.java)
+    }
+
+    suspend fun atualizarFilial(filial: Filial){
+        db.collection("filial")
+            .document(filial.id)
+            .update(
+                mapOf(
+                    "cidade" to filial.cidade,
+                    "quantFuncionarios" to filial.quantFuncionarios,
+                    "prodDiaria" to filial.prodDiaria
+                )
+            )
+            .await()
+    }
 }

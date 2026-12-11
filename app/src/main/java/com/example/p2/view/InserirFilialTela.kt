@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -33,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.p2.controller.FilialController
@@ -128,7 +130,8 @@ fun InserirFilialTela(
                     unfocusedBorderColor = Borda,
                     focusedLabelColor = Primaria,
                     cursorColor = Primaria
-                )
+                ),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
             )
 
             Spacer(modifier = Modifier.size(20.dp))
@@ -150,7 +153,8 @@ fun InserirFilialTela(
                     unfocusedBorderColor = Borda,
                     focusedLabelColor = Primaria,
                     cursorColor = Primaria
-                )
+                ),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
             )
         }
         Spacer(modifier = Modifier.size(20.dp))
@@ -174,7 +178,7 @@ fun InserirFilialTela(
                             try {
                                 controller.inserirFilial(filial)
                                 mensagem = "Unidade Salva!"
-                                onVoltarClick.invoke()
+                                onVoltarClick()
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {

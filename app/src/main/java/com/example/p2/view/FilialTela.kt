@@ -1,6 +1,7 @@
 
 package com.example.p2.view
 
+import android.widget.Button
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,7 +56,8 @@ import com.example.p2.ui.theme.TextoPrimario
 fun FilialTela(
     controller: FilialController,
     onVoltarClick: () -> Unit,
-    onInserirClick: () -> Unit
+    onInserirClick: () -> Unit,
+    onAtualizarClick: (Filial) -> Unit
 ) {
     var listaUnidades by remember { mutableStateOf<List<Filial>>(emptyList()) }
     var filialUnidade by remember { mutableStateOf<Filial?>(null) }
@@ -248,6 +250,7 @@ fun FilialTela(
                         Button(
                             onClick = {
                                 mostrarDialogo = false
+                                filialUnidade?.let { onAtualizarClick(it) }
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Purple80,
