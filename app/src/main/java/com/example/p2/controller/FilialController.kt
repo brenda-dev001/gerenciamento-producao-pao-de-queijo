@@ -16,4 +16,11 @@ class FilialController(
             .set(filial.copy(id = id))
             .await()
     }
+
+    suspend fun listarFiliais() : List<Filial>{
+        return db.collection("filial")
+            .get()
+            .await()
+            .toObjects(Filial::class.java)
+    }
 }
