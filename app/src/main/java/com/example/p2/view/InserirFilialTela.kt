@@ -46,7 +46,8 @@ import kotlin.coroutines.cancellation.CancellationException
 
 @Composable
 fun InserirFilialTela(
-    controller: FilialController
+    controller: FilialController,
+    onVoltarClick: () -> Unit
 ){
 
     var cidade by remember { mutableStateOf("") }
@@ -66,9 +67,7 @@ fun InserirFilialTela(
             .fillMaxWidth()
             .padding(5.dp)
         ) {
-            Button(onClick = {
-//                onBackClick()
-                             },
+            Button(onClick = {onVoltarClick()},
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent,
                     contentColor = TextoPrimario
@@ -175,6 +174,7 @@ fun InserirFilialTela(
                             try {
                                 controller.inserirFilial(filial)
                                 mensagem = "Unidade Salva!"
+                                onVoltarClick.invoke()
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {

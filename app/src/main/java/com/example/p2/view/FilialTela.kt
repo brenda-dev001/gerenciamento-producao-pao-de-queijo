@@ -58,7 +58,9 @@ import com.example.p2.ui.theme.TextoPrimario
 
 @Composable
 fun FilialTela(
-    controller: FilialController
+    controller: FilialController,
+    onVoltarClick: () -> Unit,
+    onInserirClick: () -> Unit
 ){
 
     var listaUnidades by remember { mutableStateOf<List<Filial>>(emptyList()) }
@@ -75,7 +77,7 @@ fun FilialTela(
             .fillMaxWidth()
             .padding(10.dp)
         ) {
-            Button(onClick = {},
+            Button(onClick = {onVoltarClick()},
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent,
                     contentColor = Color.Black
@@ -95,7 +97,8 @@ fun FilialTela(
         )
         Spacer(modifier = Modifier.size(10.dp))
         LazyColumn(modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             items(listaUnidades){ unidade ->
                 Column(Modifier.fillMaxWidth(.9f)) {
@@ -186,7 +189,7 @@ fun FilialTela(
             .padding(5.dp),
             horizontalAlignment = Alignment.End
         ) {
-            Button(onClick = {},
+            Button(onClick = {onInserirClick()},
                 modifier = Modifier.size(56.dp),
                 shape = CircleShape,
                 contentPadding = PaddingValues(0.dp),

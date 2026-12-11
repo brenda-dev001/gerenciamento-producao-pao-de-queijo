@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.p2.controller.FilialController
+import com.example.p2.navigation.AppNavigation
 import com.example.p2.view.FilialTela
 import com.example.p2.view.InserirFilialTela
 import com.google.firebase.Firebase
@@ -20,8 +21,7 @@ class MainActivity : ComponentActivity() {
         val filialController = FilialController(db)
 
         setContent {
-//            InserirFilialTela(filialController)
-            FilialTela(filialController)
+            AppNavigation(filialController = filialController)
         }
     }
 }

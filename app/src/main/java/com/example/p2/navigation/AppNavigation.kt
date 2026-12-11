@@ -6,11 +6,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.p2.controller.FilialController
 import com.example.p2.view.FilialTela
+import com.example.p2.view.InserirFilialTela
 
 @Composable
 fun AppNavigation(
     filialController: FilialController,
-    controller: FilialController
 ){
     val navController = rememberNavController()
 
@@ -20,7 +20,22 @@ fun AppNavigation(
     ){
         composable("filiais"){
             FilialTela(
-                controller
+                filialController,
+                onVoltarClick = {
+                    navController.popBackStack()
+                },
+                onInserirClick = {
+                    navController.navigate("inserirFilial")
+                }
+            )
+        }
+
+        composable("inserirFilial"){
+            InserirFilialTela(
+                filialController,
+                onVoltarClick = {
+                    navController.popBackStack()
+                }
             )
         }
     }
