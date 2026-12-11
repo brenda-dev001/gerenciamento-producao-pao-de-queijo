@@ -6,8 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.p2.controller.FilialController
 import com.example.p2.navigation.AppNavigation
-import com.example.p2.view.FilialTela
-import com.example.p2.view.InserirFilialTela
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 

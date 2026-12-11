@@ -1,7 +1,8 @@
 
 package com.example.p2.view
 
-import android.widget.Button
+import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,10 +35,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,6 +54,7 @@ import com.example.p2.ui.theme.Primaria
 import com.example.p2.ui.theme.Purple40
 import com.example.p2.ui.theme.Purple80
 import com.example.p2.ui.theme.TextoPrimario
+import kotlinx.coroutines.launch
 
 @Composable
 fun FilialTela(
@@ -62,6 +66,9 @@ fun FilialTela(
     var listaUnidades by remember { mutableStateOf<List<Filial>>(emptyList()) }
     var filialUnidade by remember { mutableStateOf<Filial?>(null) }
     var mostrarDialogo by remember { mutableStateOf(false) }
+    var mensagem by remember { mutableStateOf("") }
+    val contexto = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         listaUnidades = controller.listarFiliais()
@@ -262,6 +269,18 @@ fun FilialTela(
                         Spacer(modifier = Modifier.width(10.dp))
                         Button(
                             onClick = {
+                                scope.launch {
+                                    try {
+                                        filialUnidade?.let {
+                                            controller.deletarFilial(it)
+                                        }
+                                        mensagem = "Filial excluída!"
+                                        listaUnidades = controller.listarFiliais()
+                                    }catch (e: Exception){
+                                        Log.e("FilialTela", "Erro ao excluir!", e)
+                                        mensagem = "Erro ao excluir!"
+                                    }
+                                }
                                 mostrarDialogo = false
                             },
                             colors = ButtonDefaults.buttonColors(
@@ -275,5 +294,9 @@ fun FilialTela(
                 }
             }
         }
+    }
+    if(mensagem.isNotEmpty()){
+        Toast.makeText(contexto, mensagem, Toast.LENGTH_SHORT).show()
+        mensagem = ""
     }
 }

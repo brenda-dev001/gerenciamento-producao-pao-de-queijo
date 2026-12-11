@@ -44,4 +44,11 @@ class FilialController(
             )
             .await()
     }
+
+    suspend fun deletarFilial(filial: Filial){
+        db.collection("filial")
+            .document(filial.id)
+            .delete()
+            .await()
+    }
 }
