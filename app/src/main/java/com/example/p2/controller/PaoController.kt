@@ -50,4 +50,10 @@ class PaoController(
             )
             .await()
     }
+
+    suspend fun deletarPaoDeQueijo(paoDeQueijo: PaoDeQueijo){
+        db.document("paesDeQueijo/${paoDeQueijo.id}")
+            .delete()
+            .await()
+    }
 }

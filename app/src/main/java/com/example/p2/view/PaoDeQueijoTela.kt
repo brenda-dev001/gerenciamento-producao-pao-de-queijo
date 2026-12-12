@@ -259,13 +259,11 @@ fun PaoDeQueijoTela(
                             onClick = {
                                 scope.launch {
                                     try {
-                                        paoDeQueijo?.let {
-//                                            controller.deletarFilial(it)
-                                        }
-                                        mensagem = "Filial excluída!"
-//                                        listaUnidades = controller.listarFiliais()
+                                        paoDeQueijo?.let { controllerPao.deletarPaoDeQueijo(it) }
+                                        mensagem = "Pão de queijo excluído!"
+                                        listaPaesDeQueijo = controllerPao.listarPaesDeQueijoPorFilial(idFilial)
                                     }catch (e: Exception){
-                                        Log.e("FilialTela", "Erro ao excluir!", e)
+                                        Log.e("PaoDeQueijoTela", "Erro ao excluir!", e)
                                         mensagem = "Erro ao excluir!"
                                     }
                                 }
