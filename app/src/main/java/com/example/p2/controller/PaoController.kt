@@ -18,8 +18,9 @@ class PaoController(
             .await()
     }
 
-    suspend fun listarPaesDeQueijo() : List<PaoDeQueijo>{
+    suspend fun listarPaesDeQueijoPorFilial(idFilial: String) : List<PaoDeQueijo>{
         return db.collection("paesDeQueijo")
+            .whereEqualTo("fk_id_unidade", idFilial)
             .get()
             .await()
             .toObjects(PaoDeQueijo::class.java)

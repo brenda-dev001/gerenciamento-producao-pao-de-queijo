@@ -69,8 +69,9 @@ fun AppNavigation(
 
             PaoDeQueijoTela(
                 controllerPao = paoController,
+                controllerFilial = filialController,
                 onInserirClick = {
-                    navController.navigate("InserirPaoDeQueijoTela")
+                    navController.navigate("editar_pao_de_queijo_tela/${id}")
                 },
                 onVoltarClick = {
                     navController.popBackStack()
@@ -79,7 +80,7 @@ fun AppNavigation(
             )
         }
 
-        composable("pao_de_queijo_tela/{id}"){ entrada ->
+        composable("editar_pao_de_queijo_tela/{id}"){ entrada ->
             val id = entrada.arguments?.getString("id")
                 ?: return@composable
 

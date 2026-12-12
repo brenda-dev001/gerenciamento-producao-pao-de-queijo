@@ -21,9 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.PeopleOutline
-import androidx.compose.material.icons.filled.WorkOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -44,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.example.p2.controller.FilialController
 import com.example.p2.controller.PaoController
 import com.example.p2.model.Filial
 import com.example.p2.model.PaoDeQueijo
@@ -59,6 +57,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun PaoDeQueijoTela(
     controllerPao : PaoController,
+    controllerFilial: FilialController,
     onInserirClick : (idFilial: String) -> Unit,
 //    onAtualizarClick: (PaoDeQueijo) -> Unit,
     onVoltarClick : () -> Unit,
@@ -74,6 +73,8 @@ fun PaoDeQueijoTela(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(idFilial) {
+        listaPaesDeQueijo = controllerPao.listarPaesDeQueijoPorFilial(idFilial)
+        filial = controllerFilial.buscarFilialId(idFilial)
     }
 
     Box(
@@ -152,7 +153,7 @@ fun PaoDeQueijoTela(
                                     verticalArrangement = Arrangement.spacedBy(3.dp)
                                 ) {
                                     Text(
-                                        text = "pao.cidade",
+                                        text = pao.nome,
                                         fontSize = 20.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = TextoPrimario
@@ -160,17 +161,9 @@ fun PaoDeQueijoTela(
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Default.PeopleOutline,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(20.dp),
-                                            tint = TextoPrimario
-                                        )
-
-                                        Spacer(modifier = Modifier.width(10.dp))
 
                                         Text(
-                                            text = "funcionários",
+                                            text = "Tipo: ${pao.tipo}",
                                             fontSize = 16.sp,
                                             color = TextoPrimario
                                         )
@@ -178,28 +171,16 @@ fun PaoDeQueijoTela(
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Default.WorkOutline,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(20.dp),
-                                            tint = TextoPrimario
-                                        )
-
-                                        Spacer(modifier = Modifier.width(10.dp))
 
                                         Text(
-                                            text = "kg/dia",
+                                            text = "Sabor: ${pao.sabor}",
                                             fontSize = 16.sp,
                                             color = TextoPrimario
                                         )
                                     }
                                 }
-                                Icon(
-                                    imageVector = Icons.Default.ChevronRight,
-                                    contentDescription = "Ver detalhes",
-                                    modifier = Modifier.size(28.dp),
-                                    tint = TextoPrimario
-                                )
+                                Text(text = "R$${pao.preco}", fontSize = 17.sp,
+                                    fontWeight = FontWeight.Bold, color = Primaria)
                             }
                         }
                     }
@@ -244,13 +225,18 @@ fun PaoDeQueijoTela(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "Filial",
+                        text = pao.nome,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold
                     )
 
-                    Text("Funcionários: ")
-                    Text("Produção diária:  kg")
+                    Text(text = "Filial: ${filial?.cidade}")
+                    Text("Tipo: ${pao.tipo}")
+                    Text("Aroma: ${pao.aroma}")
+                    Text("Aparência agradável: ${pao.aparencia}")
+                    Text("Formato regular: ${pao.formato}")
+                    Text("Sabor: ${pao.sabor}")
+                    Text("Valor: ${pao.preco}")
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),

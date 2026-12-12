@@ -85,14 +85,11 @@ fun InserirPaoDeQueijoTela(
         .verticalScroll(rememberScrollState()),
 
         ) {
-        Text(text = fk_id_unidade)
         Box(modifier = Modifier
             .fillMaxWidth()
             .padding(5.dp)
         ) {
-            Button(onClick = {
-//                onVoltarClick()
-                             },
+            Button(onClick = { onVoltarClick() },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent,
                     contentColor = TextoPrimario
