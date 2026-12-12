@@ -2,6 +2,7 @@ package com.example.p2.controller
 
 import com.example.p2.model.PaoDeQueijo
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.toObjects
 import kotlinx.coroutines.tasks.await
 import java.util.UUID
 
@@ -62,5 +63,16 @@ class PaoController(
             .get()
             .await()
             .size()
+    }
+
+    suspend fun paoDeQueijoMaisCaro(): List<PaoDeQueijo>{
+        val lista =  db.collection("paesDeQueijo")
+            .get()
+            .await()
+            .toObjects(PaoDeQueijo::class.java)
+
+        val maiorValor = lista.maxOfOrNull { it.preco } ?: return emptyList()
+
+        return lista.filter { it.preco == maiorValor }
     }
 }

@@ -136,14 +136,26 @@ fun AppNavigation(
             )
         }
 
-        composable("resultado_estatisticas/{destino}"){ rota ->
-            val destino = rota.arguments?.getString("destino")
+        composable("resultado_estatisticas/{total_itens}"){ rota ->
+            val destino = rota.arguments?.getString("total_itens")
                 ?: return@composable
 
             ResultadoEstatisticaTela(filialController = filialController,
                 paoController = paoController, destino = destino, onVoltarClick = {
                     navController.popBackStack()
-                })
+                }
+            )
+        }
+
+        composable("resultado_estatisticas/{pao_mais_caro}"){ rota ->
+            val destino = rota.arguments?.getString("pao_mais_caro")
+                ?: return@composable
+
+            ResultadoEstatisticaTela(filialController = filialController,
+                paoController = paoController, destino = destino, onVoltarClick = {
+                    navController.popBackStack()
+                }
+            )
 
         }
     }

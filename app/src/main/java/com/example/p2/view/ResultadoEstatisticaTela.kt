@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,9 +29,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.example.p2.controller.FilialController
 import com.example.p2.controller.PaoController
 import com.example.p2.model.Filial
+import com.example.p2.model.PaoDeQueijo
 import com.example.p2.ui.theme.Borda
 import com.example.p2.ui.theme.Cinza
 import com.example.p2.ui.theme.Fundo
@@ -61,16 +65,24 @@ fun ResultadoEstatisticaTela(
 ){
     var totalPaes by remember { mutableIntStateOf(0) }
     var totalFilais by remember { mutableIntStateOf(0) }
+    var listaMaisCaros by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         totalPaes = paoController.totalDePaes()
         totalFilais = filialController.totalFiliais()
+        listaMaisCaros = paoController.paoDeQueijoMaisCaro()
     }
 
     Text(text = destino)
     when(destino){
         "total_itens" -> TotalItensTela(totalPaes, totalFilais, onVoltarClick)
-
+        "pao_mais_caro" -> PaesMaisCaros(listaMaisCaros, onVoltarClick, buscarFilial = {idFilial, res ->
+            scope.launch {
+                val filial = filialController.buscarFilialId(idFilial)
+                res(filial)
+            }
+        })
     }
 }
 
@@ -138,6 +150,70 @@ private fun TotalItensTela(totalPaes: Int, totalFilial: Int, onVoltarClick: () -
                 .padding(10.dp)
             ) {
                 Text(text = "Total de unidades", color = TextoSecundario, fontSize = 17.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PaesMaisCaros(
+    listaPaes: List<PaoDeQueijo>, onVoltarClick: () -> Unit,
+    buscarFilial: (String, (Filial?) -> Unit) -> Unit
+){
+
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .background(color = Fundo)
+        .verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .padding(5.dp)
+        ) {
+            Button(onClick = { onVoltarClick() },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = TextoPrimario
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "icon arrow back"
+                )
+            }
+            Text(modifier = Modifier.align(alignment = Alignment.Center),text = "Total de itens", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        }
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = Borda
+        )
+        Spacer(modifier = Modifier.size(20.dp))
+
+        listaPaes.forEach { pao ->
+            key(pao.id) {
+
+                var cidade by remember { mutableStateOf("") }
+
+                LaunchedEffect(pao.fk_id_unidade) {
+                    buscarFilial(pao.fk_id_unidade) { filial ->
+                        cidade = filial?.cidade ?: "Não encontrada"
+                    }
+                }
+
+                Column(Modifier.fillMaxWidth(.9f)
+                    .background(color = Cinza, RoundedCornerShape(12.dp))
+                    .padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Row() {
+                        Text(text = "${pao.nome} -", color = TextoSecundario, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(text = " (${pao.tipo})", color = TextoSecundario, fontSize = 17.sp)
+                    }
+                    Text(text = "R$ %.2f".format(pao.preco), color = Primaria, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                    Text(text = "Unidade: ${cidade}", color = TextoSecundario, fontSize = 17.sp)
+                }
             }
         }
     }
