@@ -69,7 +69,6 @@ fun AppNavigation(
 
             PaoDeQueijoTela(
                 controllerPao = paoController,
-                controllerFilial = filialController,
                 onInserirClick = {
                     navController.navigate("InserirPaoDeQueijoTela")
                 },
