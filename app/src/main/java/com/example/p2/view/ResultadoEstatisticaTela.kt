@@ -48,6 +48,7 @@ import com.example.p2.ui.theme.Cinza
 import com.example.p2.ui.theme.Fundo
 import com.example.p2.ui.theme.Primaria
 import com.example.p2.ui.theme.TextoPrimario
+import com.example.p2.ui.theme.TextoSecundario
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -55,6 +56,7 @@ import kotlin.coroutines.cancellation.CancellationException
 fun ResultadoEstatisticaTela(
     filialController: FilialController,
     paoController: PaoController,
+    onVoltarClick: () -> Unit,
     destino: String
 ){
     var totalPaes by remember { mutableIntStateOf(0) }
@@ -65,14 +67,15 @@ fun ResultadoEstatisticaTela(
         totalFilais = filialController.totalFiliais()
     }
 
+    Text(text = destino)
     when(destino){
-        "total_itens" -> TotalItensTela(totalPaes, totalFilais)
+        "total_itens" -> TotalItensTela(totalPaes, totalFilais, onVoltarClick)
 
     }
 }
 
 @Composable
-private fun TotalItensTela(totalPaes: Int, totalFilial: Int){
+private fun TotalItensTela(totalPaes: Int, totalFilial: Int, onVoltarClick: () -> Unit){
 
     Column(modifier = Modifier
         .fillMaxSize()
@@ -84,7 +87,7 @@ private fun TotalItensTela(totalPaes: Int, totalFilial: Int){
             .fillMaxWidth()
             .padding(5.dp)
         ) {
-            Button(onClick = {},
+            Button(onClick = {onVoltarClick()},
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent,
                     contentColor = TextoPrimario
@@ -116,7 +119,7 @@ private fun TotalItensTela(totalPaes: Int, totalFilial: Int){
                 .background(color = Cinza, RoundedCornerShape(12.dp))
                 .padding(10.dp)
             ) {
-                Text(text = "Total em todas as unidades")
+                Text(text = "Total de pães em todas as unidades", color = TextoSecundario, fontSize = 17.sp)
             }
         }
         Spacer(modifier = Modifier.size(20.dp))
@@ -128,13 +131,13 @@ private fun TotalItensTela(totalPaes: Int, totalFilial: Int){
             Text(text = totalFilial.toString(), fontSize = 19.sp,
                 fontWeight = FontWeight.Bold, color = Primaria)
             Spacer(Modifier.size(20.dp))
-            Text(text = "Pães cadastrados", fontSize = 17.sp)
+            Text(text = "Unidades cadastradas", fontSize = 17.sp)
             Spacer(Modifier.size(20.dp))
             Column(Modifier.fillMaxWidth(.9f)
                 .background(color = Cinza, RoundedCornerShape(12.dp))
                 .padding(10.dp)
             ) {
-                Text(text = "Total em todas as unidades")
+                Text(text = "Total de unidades", color = TextoSecundario, fontSize = 17.sp)
             }
         }
     }

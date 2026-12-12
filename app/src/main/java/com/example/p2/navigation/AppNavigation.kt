@@ -13,6 +13,7 @@ import com.example.p2.view.FilialTela
 import com.example.p2.view.InserirFilialTela
 import com.example.p2.view.InserirPaoDeQueijoTela
 import com.example.p2.view.PaoDeQueijoTela
+import com.example.p2.view.ResultadoEstatisticaTela
 import com.example.p2.view.TelaInicial
 
 @Composable
@@ -129,10 +130,21 @@ fun AppNavigation(
                 onVoltarClick = {
                     navController.popBackStack()
                 },
-                resultadoEstatisticaTelaClick = {
-                    navController.navigate("")
+                resultadoEstatisticaTelaClick = { destino ->
+                    navController.navigate("resultado_estatisticas/${destino}")
                 }
             )
+        }
+
+        composable("resultado_estatisticas/{destino}"){ rota ->
+            val destino = rota.arguments?.getString("destino")
+                ?: return@composable
+
+            ResultadoEstatisticaTela(filialController = filialController,
+                paoController = paoController, destino = destino, onVoltarClick = {
+                    navController.popBackStack()
+                })
+
         }
     }
 }
