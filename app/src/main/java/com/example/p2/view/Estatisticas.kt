@@ -68,8 +68,8 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun Estatisticas(
-//    onVoltarClick: () -> Unit,
-    ResultadoEstatisticaTela: (destino : String) -> Unit
+    onVoltarClick: () -> Unit,
+    resultadoEstatisticaTelaClick: (destino : String) -> Unit
 ){
     val estatisticas = listOf(
         Triple("Total de itens", Icons.Default.BarChart, "total_itens"),
@@ -93,9 +93,7 @@ fun Estatisticas(
                     .padding(10.dp)
             ) {
                 Button(
-                    onClick = {
-//                        onVoltarClick()
-                              },
+                    onClick = { onVoltarClick() },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color.Transparent,
                         contentColor = Color.Black
@@ -128,7 +126,7 @@ fun Estatisticas(
             ) {
                 estatisticas.forEach { item ->
                     Button(
-                        onClick = {ResultadoEstatisticaTela(item.component3())},
+                        onClick = {resultadoEstatisticaTelaClick(item.component3())},
                         modifier = Modifier.fillMaxWidth()
                             .height(60.dp),
                         shape = RoundedCornerShape(10.dp),

@@ -8,10 +8,12 @@ import com.example.p2.controller.FilialController
 import com.example.p2.controller.PaoController
 import com.example.p2.view.AtualizarFilialTela
 import com.example.p2.view.AtualizarPaoDeQueijoTela
+import com.example.p2.view.Estatisticas
 import com.example.p2.view.FilialTela
 import com.example.p2.view.InserirFilialTela
 import com.example.p2.view.InserirPaoDeQueijoTela
 import com.example.p2.view.PaoDeQueijoTela
+import com.example.p2.view.TelaInicial
 
 @Composable
 fun AppNavigation(
@@ -22,8 +24,20 @@ fun AppNavigation(
 
     NavHost(
         navController = navController,
-        startDestination = "filiais"
+        startDestination = "telaInicial"
     ){
+
+        composable("telaInicial"){
+            TelaInicial(
+                onUnidadesClick = {
+                    navController.navigate("filiais")
+                },
+                onEstatisticasClick = {
+                    navController.navigate("estatisticas")
+                }
+            )
+        }
+
         composable("filiais"){
             FilialTela(
                 filialController,
@@ -106,6 +120,17 @@ fun AppNavigation(
                 idPaoDeQueijo = id,
                 onVoltarClick = {
                     navController.popBackStack()
+                }
+            )
+        }
+
+        composable("estatisticas"){
+            Estatisticas(
+                onVoltarClick = {
+                    navController.popBackStack()
+                },
+                resultadoEstatisticaTelaClick = {
+                    navController.navigate("")
                 }
             )
         }

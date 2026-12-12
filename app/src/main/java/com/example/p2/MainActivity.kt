@@ -7,6 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import com.example.p2.controller.FilialController
 import com.example.p2.controller.PaoController
 import com.example.p2.navigation.AppNavigation
+import com.example.p2.view.Estatisticas
+import com.example.p2.view.TelaInicial
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 
