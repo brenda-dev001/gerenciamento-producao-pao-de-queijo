@@ -59,4 +59,11 @@ class FilialController(
             .delete()
             .await()
     }
+
+    suspend fun totalFiliais(): Int{
+        return db.collection("filial")
+            .get()
+            .await()
+            .size()
+    }
 }

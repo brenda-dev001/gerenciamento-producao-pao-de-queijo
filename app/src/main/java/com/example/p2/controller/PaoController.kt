@@ -56,4 +56,11 @@ class PaoController(
             .delete()
             .await()
     }
+
+    suspend fun totalDePaes(): Int{
+        return db.collection("paesDeQueijo")
+            .get()
+            .await()
+            .size()
+    }
 }

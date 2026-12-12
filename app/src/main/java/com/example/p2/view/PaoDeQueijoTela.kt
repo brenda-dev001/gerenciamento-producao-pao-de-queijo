@@ -103,7 +103,7 @@ fun PaoDeQueijoTela(
                     )
                 }
                 Text(
-                    text = "Paẽs de queijo",
+                    text = "Pães de queijo",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.align(Alignment.Center)
