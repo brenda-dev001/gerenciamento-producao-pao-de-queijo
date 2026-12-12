@@ -59,7 +59,7 @@ fun PaoDeQueijoTela(
     controllerPao : PaoController,
     controllerFilial: FilialController,
     onInserirClick : (idFilial: String) -> Unit,
-//    onAtualizarClick: (PaoDeQueijo) -> Unit,
+    onAtualizarClick: (PaoDeQueijo) -> Unit,
     onVoltarClick : () -> Unit,
     idFilial: String
 ){
@@ -179,7 +179,7 @@ fun PaoDeQueijoTela(
                                         )
                                     }
                                 }
-                                Text(text = "R$${pao.preco}", fontSize = 17.sp,
+                                Text(text = "R$ %.2f".format(pao.preco), fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold, color = Primaria)
                             }
                         }
@@ -236,7 +236,7 @@ fun PaoDeQueijoTela(
                     Text("Aparência agradável: ${pao.aparencia}")
                     Text("Formato regular: ${pao.formato}")
                     Text("Sabor: ${pao.sabor}")
-                    Text("Valor: ${pao.preco}")
+                    Text("Valor: R$%.2f".format(pao.preco))
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -245,9 +245,7 @@ fun PaoDeQueijoTela(
                         Button(
                             onClick = {
                                 mostrarDialogo = false
-                                paoDeQueijo?.let {
-//                                    onAtualizarClick(it)
-                                }
+                                paoDeQueijo?.let { onAtualizarClick(it) }
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Purple80,

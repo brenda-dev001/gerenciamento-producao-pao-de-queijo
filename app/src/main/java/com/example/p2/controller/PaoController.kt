@@ -25,4 +25,29 @@ class PaoController(
             .await()
             .toObjects(PaoDeQueijo::class.java)
     }
+
+    suspend fun buscarPaoDeQueijoPorId(id: String): PaoDeQueijo?{
+        return db.collection("paesDeQueijo")
+            .document(id)
+            .get()
+            .await()
+            .toObject(PaoDeQueijo::class.java)
+    }
+
+    suspend fun atualizarPaoDeQueijo(paoDeQueijo: PaoDeQueijo){
+        db.collection("paesDeQueijo")
+            .document(paoDeQueijo.id)
+            .update(
+                mapOf(
+                    "nome" to paoDeQueijo.nome,
+                    "tipo" to paoDeQueijo.tipo,
+                    "aroma" to paoDeQueijo.aroma,
+                    "aparencia" to paoDeQueijo.aparencia,
+                    "formato" to paoDeQueijo.formato,
+                    "sabor" to paoDeQueijo.sabor,
+                    "preco" to paoDeQueijo.preco
+                )
+            )
+            .await()
+    }
 }

@@ -7,6 +7,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.p2.controller.FilialController
 import com.example.p2.controller.PaoController
 import com.example.p2.view.AtualizarFilialTela
+import com.example.p2.view.AtualizarPaoDeQueijoTela
 import com.example.p2.view.FilialTela
 import com.example.p2.view.InserirFilialTela
 import com.example.p2.view.InserirPaoDeQueijoTela
@@ -71,22 +72,38 @@ fun AppNavigation(
                 controllerPao = paoController,
                 controllerFilial = filialController,
                 onInserirClick = {
-                    navController.navigate("editar_pao_de_queijo_tela/${id}")
+                    navController.navigate("inserir_pao_de_queijo_tela/${id}")
                 },
                 onVoltarClick = {
                     navController.popBackStack()
+                },
+                onAtualizarClick = { pao ->
+                    navController.navigate("editar_pao_de_queijo_tela/${pao.id}")
                 },
                 idFilial = id
             )
         }
 
-        composable("editar_pao_de_queijo_tela/{id}"){ entrada ->
+        composable("inserir_pao_de_queijo_tela/{id}"){ entrada ->
             val id = entrada.arguments?.getString("id")
                 ?: return@composable
 
             InserirPaoDeQueijoTela(
                 fk_id_unidade = id,
                 paoController = paoController,
+                onVoltarClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable("editar_pao_de_queijo_tela/{id}"){entrada ->
+            val id = entrada.arguments?.getString("id")
+                ?: return@composable
+
+            AtualizarPaoDeQueijoTela(
+                controller = paoController,
+                idPaoDeQueijo = id,
                 onVoltarClick = {
                     navController.popBackStack()
                 }
