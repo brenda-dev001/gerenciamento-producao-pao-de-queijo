@@ -66,12 +66,14 @@ fun ResultadoEstatisticaTela(
     var totalPaes by remember { mutableIntStateOf(0) }
     var totalFilais by remember { mutableIntStateOf(0) }
     var listaMaisCaros by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
+    var listaPaesOrdenadaSabor by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         totalPaes = paoController.totalDePaes()
         totalFilais = filialController.totalFiliais()
         listaMaisCaros = paoController.paoDeQueijoMaisCaro()
+        listaPaesOrdenadaSabor = paoController.ordenarPaoMaisGostoso()
     }
 
     Text(text = destino)
@@ -83,6 +85,7 @@ fun ResultadoEstatisticaTela(
                 res(filial)
             }
         })
+        "ordenar_sabor" -> OrdenarSabor(listaPaesOrdenadaSabor, onVoltarClick)
     }
 }
 
@@ -183,7 +186,7 @@ private fun PaesMaisCaros(
                     contentDescription = "icon arrow back"
                 )
             }
-            Text(modifier = Modifier.align(alignment = Alignment.Center),text = "Total de itens", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(modifier = Modifier.align(alignment = Alignment.Center),text = "Destaque de valores", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         }
         HorizontalDivider(
             thickness = 1.dp,
@@ -213,6 +216,59 @@ private fun PaesMaisCaros(
                     }
                     Text(text = "R$ %.2f".format(pao.preco), color = Primaria, fontSize = 19.sp, fontWeight = FontWeight.Bold)
                     Text(text = "Unidade: ${cidade}", color = TextoSecundario, fontSize = 17.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrdenarSabor(listaPaesOrdenadaSabor: List<PaoDeQueijo>, onVoltarClick: () -> Unit){
+
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .background(color = Fundo)
+        .verticalScroll(rememberScrollState()),
+
+        ) {
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .padding(5.dp)
+        ) {
+            Button(onClick = {onVoltarClick()},
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = TextoPrimario
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "icon arrow back"
+                )
+            }
+            Text(modifier = Modifier.align(alignment = Alignment.Center),text = "Melhor sabor", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        }
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = Borda
+        )
+        Spacer(modifier = Modifier.size(20.dp))
+
+        Column(Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            listaPaesOrdenadaSabor.forEach {
+                Column(Modifier.fillMaxWidth(.9f)
+                    .background(color = Cinza, RoundedCornerShape(12.dp))
+                    .padding(10.dp),
+                ) {
+                    Row(Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(text = it.tipo, color = TextoSecundario, fontSize = 17.sp)
+                        Text(text = "${it.sabor}/5", color = Primaria, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }

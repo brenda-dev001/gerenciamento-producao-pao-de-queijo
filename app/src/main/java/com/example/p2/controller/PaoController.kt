@@ -59,20 +59,25 @@ class PaoController(
     }
 
     suspend fun totalDePaes(): Int{
+        return listarPaoDeQueijos().size
+    }
+
+    suspend fun listarPaoDeQueijos(): List<PaoDeQueijo>{
         return db.collection("paesDeQueijo")
             .get()
             .await()
-            .size()
+            .toObjects(PaoDeQueijo::class.java)
     }
 
     suspend fun paoDeQueijoMaisCaro(): List<PaoDeQueijo>{
-        val lista =  db.collection("paesDeQueijo")
-            .get()
-            .await()
-            .toObjects(PaoDeQueijo::class.java)
-
+        val lista = listarPaoDeQueijos()
         val maiorValor = lista.maxOfOrNull { it.preco } ?: return emptyList()
 
         return lista.filter { it.preco == maiorValor }
+    }
+
+    suspend fun ordenarPaoMaisGostoso(): List<PaoDeQueijo>{
+        val lista = listarPaoDeQueijos()
+        return lista.sortedByDescending { it.sabor }
     }
 }
