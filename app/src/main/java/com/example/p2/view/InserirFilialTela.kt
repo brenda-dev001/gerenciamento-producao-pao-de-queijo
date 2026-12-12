@@ -170,7 +170,8 @@ fun InserirFilialTela(
                     val novaQuantidade = quantFuncionarios.toIntOrNull()
                     val novaProducao = prodDiaria.toFloatOrNull()
 
-                    if(novaQuantidade != null && novaProducao != null){
+                    if(novaQuantidade != null && novaQuantidade > 0
+                        && novaProducao != null && novaProducao > 0.0){
                         val filial = Filial(cidade = cidade.trim(), quantFuncionarios = novaQuantidade,
                             prodDiaria = novaProducao)
 
