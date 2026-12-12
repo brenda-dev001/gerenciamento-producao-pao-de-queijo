@@ -61,7 +61,8 @@ fun FilialTela(
     controller: FilialController,
     onVoltarClick: () -> Unit,
     onInserirClick: () -> Unit,
-    onAtualizarClick: (Filial) -> Unit
+    onAtualizarClick: (Filial) -> Unit,
+    onPaoDeQueijoClick: (Filial) -> Unit
 ) {
     var listaUnidades by remember { mutableStateOf<List<Filial>>(emptyList()) }
     var filialUnidade by remember { mutableStateOf<Filial?>(null) }
@@ -254,6 +255,19 @@ fun FilialTela(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End
                     ) {
+                        Button(
+                            onClick = {
+                                mostrarDialogo = false
+                                filialUnidade?.let { onPaoDeQueijoClick(it) }
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Purple40,
+                                contentColor = Purple80
+                            )
+                        ) {
+                            Text("Pães")
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
                         Button(
                             onClick = {
                                 mostrarDialogo = false

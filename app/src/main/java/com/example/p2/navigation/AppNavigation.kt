@@ -5,13 +5,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.p2.controller.FilialController
+import com.example.p2.controller.PaoController
 import com.example.p2.view.AtualizarFilialTela
 import com.example.p2.view.FilialTela
 import com.example.p2.view.InserirFilialTela
+import com.example.p2.view.InserirPaoDeQueijoTela
+import com.example.p2.view.PaoDeQueijoTela
 
 @Composable
 fun AppNavigation(
     filialController: FilialController,
+    paoController: PaoController
 ){
     val navController = rememberNavController()
 
@@ -31,6 +35,9 @@ fun AppNavigation(
                 onAtualizarClick = { filial ->
                     navController.navigate("editar_filial/${filial.id}")
                 },
+                onPaoDeQueijoClick = {filial ->
+                    navController.navigate("pao_de_queijo_tela/${filial.id}")
+                }
             )
         }
 
@@ -50,6 +57,36 @@ fun AppNavigation(
             AtualizarFilialTela(
                 controller = filialController,
                 id = id,
+                onVoltarClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable("pao_de_queijo_tela/{id}"){ entrada ->
+            val id = entrada.arguments?.getString("id")
+                ?: return@composable
+
+            PaoDeQueijoTela(
+                controllerPao = paoController,
+                controllerFilial = filialController,
+                onInserirClick = {
+                    navController.navigate("InserirPaoDeQueijoTela")
+                },
+                onVoltarClick = {
+                    navController.popBackStack()
+                },
+                idFilial = id
+            )
+        }
+
+        composable("pao_de_queijo_tela/{id}"){ entrada ->
+            val id = entrada.arguments?.getString("id")
+                ?: return@composable
+
+            InserirPaoDeQueijoTela(
+                fk_id_unidade = id,
+                paoController = paoController,
                 onVoltarClick = {
                     navController.popBackStack()
                 }
