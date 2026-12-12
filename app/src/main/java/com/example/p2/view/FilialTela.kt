@@ -54,6 +54,7 @@ import com.example.p2.ui.theme.Primaria
 import com.example.p2.ui.theme.Purple40
 import com.example.p2.ui.theme.Purple80
 import com.example.p2.ui.theme.TextoPrimario
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 @Composable
@@ -270,8 +271,8 @@ fun FilialTela(
                         Spacer(modifier = Modifier.width(10.dp))
                         Button(
                             onClick = {
-                                mostrarDialogo = false
                                 filialUnidade?.let { onAtualizarClick(it) }
+                                mostrarDialogo = false
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Purple80,
@@ -286,16 +287,20 @@ fun FilialTela(
                                 scope.launch {
                                     try {
                                         filialUnidade?.let {
-                                            controller.deletarFilial(it)
+                                            controller.deletarFilial(it.id)
                                         }
-                                        mensagem = "Filial excluída!"
                                         listaUnidades = controller.listarFiliais()
+                                        mostrarDialogo = false
+                                        mensagem = "Filial excluída!"
+                                    }catch (e: CancellationException){
+                                        throw e
+                                    } catch (e: IllegalArgumentException){
+                                        mensagem = e.message ?: "Não foi possivel excluir!"
                                     }catch (e: Exception){
                                         Log.e("FilialTela", "Erro ao excluir!", e)
                                         mensagem = "Erro ao excluir!"
                                     }
                                 }
-                                mostrarDialogo = false
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Primaria,

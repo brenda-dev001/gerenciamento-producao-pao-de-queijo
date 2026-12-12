@@ -45,9 +45,17 @@ class FilialController(
             .await()
     }
 
-    suspend fun deletarFilial(filial: Filial){
-        db.collection("filial")
-            .document(filial.id)
+    suspend fun deletarFilial(idFilial: String){
+        val paes = db.collection("paesDeQueijo")
+            .whereEqualTo("fk_id_unidade", idFilial)
+            .limit(1)
+            .get()
+            .await()
+
+        if(!paes.isEmpty){
+            throw IllegalArgumentException("Não é possivel excluir uma filial que possui pães de queijo!")
+        }
+        db.document("filial/${idFilial}")
             .delete()
             .await()
     }
