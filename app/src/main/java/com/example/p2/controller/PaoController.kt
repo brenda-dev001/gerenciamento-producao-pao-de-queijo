@@ -105,4 +105,14 @@ class PaoController(
             .toList()
     }
 
+    suspend fun calcularMedias(): List<Pair<String, Double>> {
+        val paes = listarPaoDeQueijos()
+
+        return paes
+            .groupBy { it.fk_id_unidade }
+            .map { (idFilial, lista) ->
+                idFilial to lista.map { it.preco }.average()
+            }
+    }
+
 }

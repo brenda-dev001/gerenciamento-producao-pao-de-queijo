@@ -179,5 +179,16 @@ fun AppNavigation(
                 }
             )
         }
+
+        composable("resultado_estatisticas/{preco_medio}"){rota ->
+            val destino = rota.arguments?.getString("preco_medio")
+                ?: return@composable
+
+            ResultadoEstatisticaTela(filialController = filialController,
+                paoController = paoController, destino = destino, onVoltarClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
     }
 }

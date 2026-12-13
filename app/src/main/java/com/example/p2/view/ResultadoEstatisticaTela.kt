@@ -83,6 +83,7 @@ fun ResultadoEstatisticaTela(
     var listaPaesOrdenadaSabor by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
     var listaMaiorAroma by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
     var listaPaesPiorAparencia by remember { mutableStateOf<List<String>>(emptyList()) }
+    var medias by remember { mutableStateOf<List<Pair<String, Double>>>(emptyList()) }
     var carregando by remember { mutableStateOf(true) }
     val scope = rememberCoroutineScope()
 
@@ -103,6 +104,11 @@ fun ResultadoEstatisticaTela(
             }
             "ordenar_sabor" -> try {
                 listaPaesOrdenadaSabor = paoController.ordenarPaoMaisGostoso()
+            }finally {
+                carregando = false
+            }
+            "preco_medio" -> try {
+                medias = paoController.calcularMedias()
             }finally {
                 carregando = false
             }
@@ -161,6 +167,23 @@ fun ResultadoEstatisticaTela(
             }
         }else{
             OrdenarSabor(listaPaesOrdenadaSabor, onVoltarClick)
+        }
+        "preco_medio" -> if (carregando){
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    color = Primaria
+                )
+            }
+        }else{
+            PrecoMedioUnidades(medias = medias, onVoltarClick = onVoltarClick, buscarFilial = {idFilial, res ->
+                scope.launch {
+                    val filial = filialController.buscarFilialId(idFilial)
+                    res(filial)
+                }
+            })
         }
         "maior_aroma" -> if(carregando){
             Box(
@@ -391,21 +414,23 @@ private fun OrdenarSabor(listaPaesOrdenadaSabor: List<PaoDeQueijo>, onVoltarClic
 
 @Composable
 private fun PrecoMedioUnidades(
-){
-
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .background(color = Fundo)
-        .verticalScroll(rememberScrollState()),
-
+    medias: List<Pair<String, Double>>,
+    onVoltarClick: () -> Unit,
+    buscarFilial: (String, (Filial?) -> Unit) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Fundo)
+            .verticalScroll(rememberScrollState())
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(5.dp)
         ) {
-        Box(modifier = Modifier
-            .fillMaxWidth()
-            .padding(5.dp)
-        ) {
-            Button(onClick = {
-//                onVoltarClick()
-                             },
+            Button(
+                onClick = onVoltarClick,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent,
                     contentColor = TextoPrimario
@@ -413,29 +438,67 @@ private fun PrecoMedioUnidades(
             ) {
                 Icon(
                     imageVector = Icons.Default.ArrowBack,
-                    contentDescription = "icon arrow back"
+                    contentDescription = "Voltar"
                 )
             }
-            Text(modifier = Modifier.align(alignment = Alignment.Center),text = "Melhor sabor", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+
+            Text(
+                text = "Preço médio por unidade",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.align(Alignment.Center)
+            )
         }
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = Borda
-        )
+
+        HorizontalDivider(thickness = 1.dp, color = Borda)
         Spacer(modifier = Modifier.size(20.dp))
 
-        Column(Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(5.dp),
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(Modifier
-                .fillMaxWidth(.9f)
-                .background(color = Cinza, RoundedCornerShape(12.dp))
-                .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(text = "Unidade", color = TextoSecundario, fontSize = 17.sp)
-                Text(text = "R$ 5,40", color = Primaria, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            medias.forEach { (idFilial, media) ->
+                key(idFilial) {
+
+                    var cidade by remember(idFilial) {
+                        mutableStateOf("Carregando...")
+                    }
+
+                    LaunchedEffect(idFilial) {
+                        buscarFilial(idFilial) { filial ->
+                            cidade = filial?.cidade ?: "Não encontrada!"
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth(.9f)
+                            .background(
+                                Cinza,
+                                RoundedCornerShape(12.dp)
+                            )
+                            .padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = cidade,
+                            color = TextoSecundario,
+                            fontSize = 17.sp
+                        )
+
+                        Text(
+                            text = "R$ %.2f".format(media),
+                            color = Primaria,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+
+            if (medias.isEmpty()) {
+                Text("Nenhuma média disponível!")
             }
         }
     }
