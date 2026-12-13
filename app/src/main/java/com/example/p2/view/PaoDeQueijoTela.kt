@@ -2,6 +2,7 @@ package com.example.p2.view
 
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,8 +50,6 @@ import com.example.p2.ui.theme.Borda
 import com.example.p2.ui.theme.Cinza
 import com.example.p2.ui.theme.Fundo
 import com.example.p2.ui.theme.Primaria
-import com.example.p2.ui.theme.Purple40
-import com.example.p2.ui.theme.Purple80
 import com.example.p2.ui.theme.TextoPrimario
 import kotlinx.coroutines.launch
 
@@ -247,9 +246,10 @@ fun PaoDeQueijoTela(
                                 mostrarDialogo = false
                                 paoDeQueijo?.let { onAtualizarClick(it) }
                             },
+                            border = BorderStroke(1.dp, Color.Black),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Purple80,
-                                contentColor = Purple40
+                                containerColor = Color.White,
+                                contentColor = Color.Black
                             )
                         ) {
                             Text("Editar")

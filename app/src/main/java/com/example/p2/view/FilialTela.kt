@@ -3,6 +3,7 @@ package com.example.p2.view
 
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,8 +52,6 @@ import com.example.p2.ui.theme.Borda
 import com.example.p2.ui.theme.Cinza
 import com.example.p2.ui.theme.Fundo
 import com.example.p2.ui.theme.Primaria
-import com.example.p2.ui.theme.Purple40
-import com.example.p2.ui.theme.Purple80
 import com.example.p2.ui.theme.TextoPrimario
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -262,8 +261,8 @@ fun FilialTela(
                                 filialUnidade?.let { onPaoDeQueijoClick(it) }
                             },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Purple40,
-                                contentColor = Purple80
+                                containerColor = Color.Black,
+                                contentColor = Color.White
                             )
                         ) {
                             Text("Pães")
@@ -274,9 +273,10 @@ fun FilialTela(
                                 filialUnidade?.let { onAtualizarClick(it) }
                                 mostrarDialogo = false
                             },
+                            border = BorderStroke(1.dp, Color.Black),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Purple80,
-                                contentColor = Purple40
+                                containerColor = Color.White,
+                                contentColor = Color.Black
                             )
                         ) {
                             Text("Editar")
