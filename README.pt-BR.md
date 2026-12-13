@@ -33,6 +33,13 @@ Telas capturadas com o aplicativo em execução em um emulador Android. A interf
 
 ## 🛠️ Tecnologias Utilizadas
 
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material_3-757575?style=for-the-badge&logo=materialdesign&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+![Android Studio](https://img.shields.io/badge/Android_Studio-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=black)
+
 | Tecnologia | Finalidade |
 | --- | --- |
 | Kotlin | Lógica da aplicação e modelos de dados |
@@ -109,4 +116,4 @@ Projeto acadêmico para praticar Kotlin, Compose, operações CRUD, persistênci
 
 ## 👩‍💻 Autora
 
-Desenvolvido por [Brenda](https://github.com/brenda-dev001) durante sua formação em Análise e Desenvolvimento de Sistemas.
+Desenvolvido por Brenda
