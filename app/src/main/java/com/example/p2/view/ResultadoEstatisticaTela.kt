@@ -19,8 +19,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -67,25 +69,98 @@ fun ResultadoEstatisticaTela(
     var totalFilais by remember { mutableIntStateOf(0) }
     var listaMaisCaros by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
     var listaPaesOrdenadaSabor by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
+    var listaMaiorAroma by remember { mutableStateOf<List<PaoDeQueijo>>(emptyList()) }
+    var carregando by remember { mutableStateOf(true) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
-        totalPaes = paoController.totalDePaes()
-        totalFilais = filialController.totalFiliais()
-        listaMaisCaros = paoController.paoDeQueijoMaisCaro()
-        listaPaesOrdenadaSabor = paoController.ordenarPaoMaisGostoso()
+        carregando = true
+
+        when(destino){
+            "total_itens" -> try {
+                totalPaes = paoController.totalDePaes()
+                totalFilais = filialController.totalFiliais()
+            }finally {
+                carregando = false
+            }
+            "pao_mais_caro" -> try {
+                listaMaisCaros = paoController.paoDeQueijoMaisCaro()
+            }finally {
+                carregando = false
+            }
+            "ordenar_sabor" -> try {
+                listaPaesOrdenadaSabor = paoController.ordenarPaoMaisGostoso()
+            }finally {
+                carregando = false
+            }
+            "maior_aroma" -> try {
+                listaMaiorAroma = paoController.paoMaiorAroma()
+            }finally {
+                carregando = false
+            }
+        }
     }
 
     Text(text = destino)
     when(destino){
-        "total_itens" -> TotalItensTela(totalPaes, totalFilais, onVoltarClick)
-        "pao_mais_caro" -> PaesMaisCaros(listaMaisCaros, onVoltarClick, buscarFilial = {idFilial, res ->
-            scope.launch {
-                val filial = filialController.buscarFilialId(idFilial)
-                res(filial)
+        "total_itens" -> if(carregando){
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    color = Primaria
+                )
             }
-        })
-        "ordenar_sabor" -> OrdenarSabor(listaPaesOrdenadaSabor, onVoltarClick)
+        }else{
+            TotalItensTela(totalPaes, totalFilais, onVoltarClick)
+        }
+        "pao_mais_caro" -> if(carregando){
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    color = Primaria
+                )
+            }
+        }else{
+            PaesMaisCaros(listaMaisCaros, onVoltarClick, buscarFilial = {idFilial, res ->
+                scope.launch {
+                    val filial = filialController.buscarFilialId(idFilial)
+                    res(filial)
+                }
+            })
+        }
+        "ordenar_sabor" -> if(carregando){
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    color = Primaria
+                )
+            }
+        }else{
+            OrdenarSabor(listaPaesOrdenadaSabor, onVoltarClick)
+        }
+        "maior_aroma" -> if(carregando){
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    color = Primaria
+                )
+            }
+        }else{
+            PaoComMaisAroma(listaMaiorAroma, buscarFilial = { idFilial, res ->
+                scope.launch {
+                    val filial = filialController.buscarFilialId(idFilial)
+                    res(filial)
+                }
+            }, onVoltarClick)
+        }
     }
 }
 
@@ -270,6 +345,140 @@ private fun OrdenarSabor(listaPaesOrdenadaSabor: List<PaoDeQueijo>, onVoltarClic
                         Text(text = "${it.sabor}/5", color = Primaria, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrecoMedioUnidades(
+){
+
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .background(color = Fundo)
+        .verticalScroll(rememberScrollState()),
+
+        ) {
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .padding(5.dp)
+        ) {
+            Button(onClick = {
+//                onVoltarClick()
+                             },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = TextoPrimario
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "icon arrow back"
+                )
+            }
+            Text(modifier = Modifier.align(alignment = Alignment.Center),text = "Melhor sabor", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        }
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = Borda
+        )
+        Spacer(modifier = Modifier.size(20.dp))
+
+        Column(Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Column(Modifier.fillMaxWidth(.9f)
+                .background(color = Cinza, RoundedCornerShape(12.dp))
+                .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(text = "Unidade", color = TextoSecundario, fontSize = 17.sp)
+                Text(text = "R$ 5,40", color = Primaria, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun PaoComMaisAroma(listaMaiorAroma: List<PaoDeQueijo>,
+                            buscarFilial: (String, (Filial?) -> Unit) -> Unit,
+                            onVoltarClick: () -> Unit
+){
+
+
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .background(color = Fundo)
+        .verticalScroll(rememberScrollState()),
+
+        ) {
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .padding(5.dp)
+        ) {
+            Button(onClick = { onVoltarClick() },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = TextoPrimario
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "icon arrow back"
+                )
+            }
+            Text(modifier = Modifier.align(alignment = Alignment.Center),text = "Maior aroma", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        }
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = Borda
+        )
+        Spacer(modifier = Modifier.size(20.dp))
+
+        Column(Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            if(!listaMaiorAroma.isEmpty()){
+
+                listaMaiorAroma.forEach { pao ->
+                    key(pao.id) {
+
+                        var cidade by remember(pao.fk_id_unidade) { mutableStateOf("Carregando...") }
+
+                        LaunchedEffect(pao.fk_id_unidade) {
+                            buscarFilial(pao.fk_id_unidade){ res ->
+                                cidade = res?.cidade ?: "Cidade não encontrada!"
+                            }
+                        }
+
+                        Column(Modifier.fillMaxWidth(.9f)
+                            .background(color = Cinza, RoundedCornerShape(12.dp))
+                            .padding(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.StarOutline,
+                                    contentDescription = null,
+                                    tint = Primaria
+                                )
+                                Text(text = "${pao.aroma}/5", color = Primaria, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                            }
+                            Text(text = "${pao.tipo}", color = TextoPrimario, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                            Text(text = "Filial: $cidade", color = Primaria, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        }
+
+                    }
+
+                }
+            }else{
+                Text(text = "Nenhum pão de queijo para mostrar!")
             }
         }
     }

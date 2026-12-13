@@ -1,5 +1,7 @@
 package com.example.p2.controller
 
+import android.util.Log
+import com.example.p2.model.Filial
 import com.example.p2.model.PaoDeQueijo
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.toObjects
@@ -80,4 +82,11 @@ class PaoController(
         val lista = listarPaoDeQueijos()
         return lista.sortedByDescending { it.sabor }
     }
+
+    suspend fun paoMaiorAroma(): List<PaoDeQueijo>{
+        val lista = listarPaoDeQueijos()
+        val maiorAroma = lista.maxOfOrNull { it.aroma } ?: return emptyList()
+        return lista.filter { it.aroma == maiorAroma }
+    }
+
 }

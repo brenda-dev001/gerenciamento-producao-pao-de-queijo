@@ -156,7 +156,17 @@ fun AppNavigation(
                     navController.popBackStack()
                 }
             )
+        }
 
+        composable("resultado_estatisticas/{maior_aroma}"){ rota ->
+            val destino = rota.arguments?.getString("maior_aroma")
+                ?: return@composable
+
+            ResultadoEstatisticaTela(filialController = filialController,
+                paoController = paoController, destino = destino, onVoltarClick = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }
