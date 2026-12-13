@@ -116,4 +116,4 @@ Academic project for practicing Kotlin, Compose, CRUD operations, cloud persiste
 
 ## 👩‍💻 Author
 
-Developed by Brenda
+Developed by [Brenda](https://github.com/brenda-dev001)

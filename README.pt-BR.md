@@ -116,4 +116,4 @@ Projeto acadêmico para praticar Kotlin, Compose, operações CRUD, persistênci
 
 ## 👩‍💻 Autora
 
-Desenvolvido por Brenda
+Desenvolvido por [Brenda](https://github.com/brenda-dev001)
