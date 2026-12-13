@@ -89,4 +89,20 @@ class PaoController(
         return lista.filter { it.aroma == maiorAroma }
     }
 
+    suspend fun paesComPiorAparencia(): List<String>{
+        val lista = listarPaoDeQueijos()
+        val quantidades = lista
+            .filter { it.aparencia == 1 || it.aparencia == 2 }
+            .groupingBy { it.fk_id_unidade }
+            .eachCount()
+
+        val maiorQuantidade = quantidades.values.maxOrNull()
+            ?: return emptyList()
+
+        return quantidades
+            .filter { it.value == maiorQuantidade }
+            .keys
+            .toList()
+    }
+
 }

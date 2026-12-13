@@ -168,5 +168,16 @@ fun AppNavigation(
                 }
             )
         }
+
+        composable("resultado_estatisticas/{aparencia_ruim}"){rota ->
+            val destino = rota.arguments?.getString("aparencia_ruim")
+                ?: return@composable
+
+            ResultadoEstatisticaTela(filialController = filialController,
+                paoController = paoController, destino = destino, onVoltarClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
     }
 }
